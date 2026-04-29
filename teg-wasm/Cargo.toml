@@ -1,0 +1,23 @@
+[package]
+name = "teg-wasm"
+version = "0.1.0"
+edition = "2024"
+
+# cdylib = the .wasm binary loaded by wasm-bindgen in the browser.
+# rlib   = allows cargo test to work on this crate during development.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Core engine, no native viewer deps.
+teg-lang = { path = "../teg-lang", default-features = false }
+
+wasm-bindgen  = "0.2"
+serde         = { version = "1", features = ["derive"] }
+serde_json    = "1"
+# serde-wasm-bindgen converts Rust values to JsValue via serde.
+serde-wasm-bindgen = "0.6"
+js-sys        = "0.3"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

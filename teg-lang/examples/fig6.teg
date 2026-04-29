@@ -1,0 +1,8 @@
+// Roberts Fig. 6
+// "It is possible that it will rain"
+
+sheet assertion {
+    region r : azure {
+        will_rain
+    }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEG-Lang Editor</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #1a1a1a;
+        font-family: system-ui, sans-serif;
+      }
+      teg-app {
+        /* Do not set display: block here — it overrides shadow :host { display: flex }. */
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <teg-app></teg-app>
+    <script type="module" src="/src/elements/teg-app.ts"></script>
+  </body>
+</html>

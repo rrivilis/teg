@@ -1,0 +1,12 @@
+// Roberts Fig. 2
+// "It is not possible that a man falls in business without trying"
+
+sheet assertion {
+    verso_cut : azure {
+        man x
+        falls_in_business x
+        recto_cut {
+            tries x
+        }
+    }
+}

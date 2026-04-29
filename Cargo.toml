@@ -1,0 +1,3 @@
+[workspace]
+members = ["teg-lang", "teg-wasm"]
+resolver = "2"

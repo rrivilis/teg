@@ -1,0 +1,12 @@
+// My first TEG-Lang program
+// "Every bird can fly" (with a line of identity bridging actuality to possibility)
+
+sheet assertion {
+    region actual : argent {
+        bird x
+    }
+    region possible : azure {
+        can_fly y
+    }
+    x -ref-> y
+}

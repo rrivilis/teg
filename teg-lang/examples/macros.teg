@@ -1,0 +1,57 @@
+// Phase 8 example: macros as first-class graph citizens
+//
+// Demonstrates three macro kinds across the three tincture classes:
+//
+//   1. Fur-class macro (ermine): auto-fires unconditionally during fixpoint.
+//      Renames any "provisional" node to "established" — a necessary rule.
+//      Tincture: Ermine (rationally necessitated).
+//
+//   2. Color-class macro (azure): fires only on explicit ApplyMacro request.
+//      Marks any isolated node $x as "possibly_$x" — a possible annotation.
+//      Tincture: Azure (logically possible).
+//
+//   3. Metal-class macro (argent): declared but fires at most once.
+//      Rewrites a specific named node — a deterministic actual-world rule.
+//      Tincture: Argent (actual).
+//
+// The ermine macro will fire automatically when `run_to_fixpoint()` is called,
+// renaming "provisional" to "established" in whatever region it finds it.
+
+sheet assertion {
+
+    // ── Macro 1: necessary rename (Fur/Ermine — auto-fires) ──────────────────
+    // "It is rationally necessary that anything provisional becomes established."
+    macro provisionally_established : ermine {
+        provisional
+        =>
+        established
+    }
+
+    // ── Macro 2: possible annotation (Color/Azure — manual) ──────────────────
+    // "It is logically possible to mark any node as a possibility."
+    macro annotate_possible : azure {
+        $x
+        =>
+        possible $x
+    }
+
+    // ── Macro 3: actual correction (Metal/Argent — fires once) ───────────────
+    // "In actual fact, 'old_name' should be 'new_name'."
+    macro rename_actual : argent {
+        old_name
+        =>
+        new_name
+    }
+
+    // ── Initial graph ─────────────────────────────────────────────────────────
+    // The ermine macro will fire on "provisional" automatically.
+    // "old_name" will be rewritten by the argent macro on first match.
+    // $x variables in annotate_possible will remain until manually applied.
+
+    provisional
+    old_name
+
+    region possibilities : azure {
+        candidate
+    }
+}
